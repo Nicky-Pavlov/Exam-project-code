@@ -114,7 +114,25 @@ nav a {
     position: relative;
 }
 
-.botanical-hero .hero-title {
+.dome-hero {
+    background: url('dome page images/hero.JPG');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+.herb-hero {
+    background: url('herb garden pics/hero.JPG');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+.botanical-hero .hero-title,
+.dome-hero .hero-title,
+.herb-hero .hero-title {
     margin: 0;
     font-family: 'Pacifico', cursive;
     font-size: clamp(1.5rem, 8vw, 7rem);
