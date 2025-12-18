@@ -45,4 +45,11 @@ nav a {
     transition: color 160ms ease, transform 160ms ease;
 }
 
+.hero {
+    min-height: 100dvh;
+    background: url('home page images/DFET7317.JPEG');
+    background-size: cover;
+    background-position: center;
+}
+
 
