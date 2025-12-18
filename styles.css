@@ -79,44 +79,55 @@ nav a {
 }
 
 .hero {
-    min-height: 100dvh;
+    height: 100svh;
+    aspect-ratio: 16 / 9;
+    max-height: none;
+    width: 100%;
     background: url('home page images/DFET7317.JPEG');
     background-size: cover;
     background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(3rem, 7vw, 7rem);
+    color: #2B1700;
+    -webkit-text-stroke: clamp(1rem, 2vw, 2rem) #FFF7E0;
+    paint-order: stroke fill;
+    text-align: center;
+    padding: 0 16px;
+}
+
+@media (max-width: 768px) {
+    .hero {
+        height: 60vh;
+        aspect-ratio: auto;
+    }
 }
 
 .botanical-hero {
     background: url('botanical garden pics/hero.JPG');
     background-size: cover;
     background-position: center;
-    align-items: flex-end;
-    justify-content: flex-start;
-    padding: 0 24px 32px;
+    background-repeat: no-repeat;
+    position: relative;
 }
 
 .botanical-hero .hero-title {
     margin: 0;
     font-family: 'Pacifico', cursive;
-    font-size: clamp(2.5rem, 5vw + 1rem, 7rem);
+    font-size: clamp(1.5rem, 8vw, 7rem);
     color: #2B1700;
-    -webkit-text-stroke: 1rem #FFF7E0;
+    -webkit-text-stroke: clamp(0.2rem, 1.14vw, 1rem) #FFF7E0;
     paint-order: stroke fill;
     line-height: 1.05;
     text-align: left;
-}
-
-
-.hero {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-family: 'Pacifico', cursive;
-    font-size: 7rem;
-    color: #2B1700;
-    -webkit-text-stroke: 2rem #FFF7E0;
-    paint-order: stroke fill;
-    text-align: center;
-    padding: 0 16px;
+    position: absolute;
+    bottom: clamp(12px, 3vw, 24px);
+    left: clamp(12px, 3vw, 24px);
+    max-width: calc(100% - clamp(24px, 6vw, 48px));
+    word-wrap: break-word;
 }
 
 .content {
@@ -214,6 +225,178 @@ footer p {
 
 }
 
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 20px 56px;
+}
+
+.feature {
+    padding: 20px;
+    background: rgba(133, 215, 139, 0.1);
+    border-radius: 12px;
+}
+
+.feature h3 {
+    margin: 0 0 8px;
+    font-family: 'Quicksand', 'Segoe UI', Tahoma, sans-serif;
+    font-size: 1.4rem;
+    color: var(--nav-link);
+}
+
+.feature p {
+    margin: 0;
+    font-family: 'Quicksand', 'Segoe UI', Tahoma, sans-serif;
+    line-height: 1.5;
+    color: var(--text);
+}
+
+.map-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 20px 56px;
+    align-items: center;
+}
+
+.map-container {
+    border: 8px solid #85D78B;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.map-container img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.map-info h2 {
+    margin: 0 0 12px;
+    font-family: 'Quicksand', 'Segoe UI', Tahoma, sans-serif;
+    font-size: 2rem;
+    color: var(--nav-link);
+}
+
+.map-info p {
+    margin: 0;
+    font-family: 'Quicksand', 'Segoe UI', Tahoma, sans-serif;
+    line-height: 1.6;
+    color: var(--text);
+}
+
+@media (max-width: 768px) {
+    .map-section {
+        grid-template-columns: 1fr;
+    }
+}
+
+.photo-gallery {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 20px 56px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.photo-gallery h2 {
+    margin: 0 0 24px;
+    font-family: 'Quicksand', 'Segoe UI', Tahoma, sans-serif;
+    font-size: 2rem;
+    color: var(--nav-link);
+    text-align: center;
+}
+
+.carousel-wrapper {
+    position: relative;
+    overflow: hidden;
+    padding: 0 60px;
+    width: 100%;
+}
+
+.gallery-grid {
+    display: flex;
+    gap: 16px;
+    transition: transform 0.4s ease;
+}
+
+.gallery-grid img {
+    flex: 0 0 calc(25% - 12px);
+    width: calc(25% - 12px);
+    height: auto;
+    object-fit: cover;
+    border-radius: 8px;
+    aspect-ratio: 1;
+}
+
+.carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(133, 215, 139, 0.9);
+    border: none;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    font-size: 2rem;
+    color: #2B1700;
+    transition: background 0.2s ease;
+}
+
+.carousel-arrow:hover {
+    background: #85D78B;
+}
+
+.carousel-arrow.prev {
+    left: 0;
+}
+
+.carousel-arrow.next {
+    right: 0;
+}
+
+.carousel-arrow:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+    .carousel-wrapper {
+        padding: 0 44px;
+    }
+    
+    .carousel-arrow {
+        width: 36px;
+        height: 36px;
+        font-size: 1.5rem;
+    }
+    
+    .carousel-arrow.prev {
+        left: 4px;
+    }
+    
+    .carousel-arrow.next {
+        right: 4px;
+    }
+    
+    .gallery-grid img {
+        flex: 0 0 calc(50% - 8px);
+        width: calc(50% - 8px);
+    }
+}
+
 .cta {
     display: inline-flex;
     align-items: center;
@@ -241,9 +424,13 @@ footer p {
 
 @media (max-width: 768px) {
     nav {
-        position: relative;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
         padding-right: 16px;
         justify-content: space-between;
+        z-index: 1000;
     }
 
     .nav-toggle {
@@ -277,5 +464,194 @@ footer p {
 
     .nav-home {
         display: block;
+    }
+
+    body {
+        padding-top: 56px;
+    }
+}
+
+@media (max-width: 450px) {
+    body {
+        padding-top: 52px;
+    }
+
+    nav {
+        padding: 10px 12px;
+    }
+
+    .brand {
+        font-size: 1.2rem;
+        margin-left: 4px;
+    }
+
+    .nav-toggle img {
+        width: 20px;
+        height: 20px;
+    }
+
+    nav ul {
+        top: 52px;
+        right: 12px;
+        left: 12px;
+        padding: 10px 12px;
+        gap: 10px;
+    }
+
+    nav a {
+        font-size: 0.95rem;
+    }
+
+    .hero {
+        height: 50vh;
+        font-size: clamp(2rem, 10vw, 3rem);
+        -webkit-text-stroke: clamp(0.5rem, 2.5vw, 1rem) #FFF7E0;
+        padding: 0 12px;
+    }
+
+    .botanical-hero .hero-title {
+        font-size: clamp(1.2rem, 10vw, 3rem);
+        -webkit-text-stroke: clamp(0.15rem, 1.5vw, 0.5rem) #FFF7E0;
+        bottom: clamp(8px, 2vw, 12px);
+        left: clamp(8px, 2vw, 12px);
+        max-width: calc(100% - clamp(16px, 4vw, 24px));
+    }
+
+    .content {
+        padding: 32px 16px 48px;
+        text-align: center;
+    }
+
+    .content h2 {
+        font-size: 1.5rem;
+    }
+
+    .content p {
+        font-size: 0.95rem;
+    }
+
+    .explore {
+        padding: 20px 16px 40px;
+        text-align: center;
+    }
+
+    footer {
+        grid-template-columns: 1fr;
+        padding: 20px 16px 28px;
+        gap: 16px;
+        text-align: center;
+    }
+
+    footer h3,
+    footer h4 {
+        font-size: 1rem;
+    }
+
+    footer p {
+        font-size: 0.9rem;
+    }
+
+    .footer-icons {
+        justify-content: center;
+    }
+
+    .footer-icons img {
+        width: 28px;
+        height: 28px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 20px 16px 40px;
+    }
+
+    .feature {
+        padding: 16px;
+        text-align: center;
+    }
+
+    .feature h3 {
+        font-size: 1.2rem;
+    }
+
+    .feature p {
+        font-size: 0.9rem;
+    }
+
+    .map-section {
+        padding: 20px 16px 40px;
+        gap: 20px;
+    }
+
+    .map-container {
+        border: 5px solid #85D78B;
+    }
+
+    .map-info {
+        text-align: center;
+    }
+
+    .map-info h2 {
+        font-size: 1.5rem;
+    }
+
+    .map-info p {
+        font-size: 0.95rem;
+    }
+
+    .photo-gallery {
+        padding: 20px 12px 40px;
+    }
+
+    .photo-gallery h2 {
+        font-size: 1.5rem;
+        margin-bottom: 16px;
+    }
+
+    .carousel-wrapper {
+        padding: 0 36px;
+    }
+
+    .carousel-arrow {
+        width: 32px;
+        height: 32px;
+        font-size: 1.2rem;
+    }
+
+    .carousel-arrow.prev {
+        left: 2px;
+    }
+
+    .carousel-arrow.next {
+        right: 2px;
+    }
+
+    .gallery-grid {
+        gap: 12px;
+    }
+
+    .gallery-grid img {
+        flex: 0 0 calc(50% - 6px);
+        width: calc(50% - 6px);
+    }
+
+    .cta {
+        padding: 10px 16px;
+        font-size: 0.95rem;
+        margin-top: 16px;
+        margin-bottom: 24px;
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+        width: fit-content;
+    }
+
+    .gallery {
+        gap: 12px;
+    }
+
+    .gallery img {
+        border-radius: 6px;
     }
 }
